@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Manh Ha & Phuong Thao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f5f2eb;      /* Soft parchment paper */
+            --overlay-bg: #fffbf7;    /* Warm ivory card canvas */
+            --text-main: #362e2c;     /* Deep charcoal earth */
+            --text-muted: #827571;    /* Gentle timeless taupe */
+            --accent-gold: #c39b7d;   /* Matte champagne gold */
+            --accent-rose: #a36b5e;   /* Antique terracotta rose */
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-script: 'Alex Brush', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            background-image: radial-gradient(rgba(195, 155, 125, 0.08) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        /* Border Framework */
+        .page-border {
+            position: fixed;
+            top: 15px;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            border: 1px solid var(--accent-gold);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Adaptive Editorial Card Grid layout layout layout layout layout */
+        .invitation-card {
+            background-color: var(--overlay-bg);
+            width: 100%;
+            max-width: 950px;
+            padding: 3.5rem 2rem;
+            box-shadow: 0 30px 70px rgba(61, 52, 49, 0.05);
+            border-radius: 6px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(195, 155, 125, 0.15);
+            
+            /* CSS Grid creates side-by-side content on desktop, stacked layout on mobile */
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        /* Section Container adjustments for side-by-side display on monitors */
+        @media (min-width: 800px) {
+            .invitation-card {
+                grid-template-columns: 1.12fr 0.88fr;
+                padding: 4.5rem 4rem;
+                text-align: left;
+                gap: 4rem;
+            }
+            .text-content-side {
+                order: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .video-side {
+                order: 2;
+            }
+            .monogram { margin: 0 0 1.5rem 0 !important; }
+            .countdown { justify-content: flex-start !important; margin-bottom: 2.5rem !important; }
+            .sentiment-wrap::before { left: 0 !important; transform: none !important; }
+        }
+
+        /* --- TEXT BLOCK STYLES --- */
+        .text-content-side {
+            text-align: center;
+        }
+
+        .monogram {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+            margin: 0 auto 1.5rem auto;
+            display: block;
+        }
+
+        .welcome-text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .names {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 4.5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+        
+        .names span {
+            font-family: var(--font-script);
+            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+            color: var(--accent-rose);
+            display: block;
+            margin: 0.2rem 0;
+        }
+
+        .details {
+            font-family: var(--font-serif);
+            font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+            font-style: italic;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- FIXED 3:4 PORTRAIT FRAME ARCHITECTURE --- */
+        .video-container {
+            width: 100%;
+            max-width: 360px; /* Limits size on desktop to keep elegant proportions */
+            margin: 0 auto;
+            position: relative;
+            background: #ffffff;
+            padding: 14px; 
+            box-shadow: 0 20px 45px rgba(61, 52, 49, 0.07);
+            border: 1px solid rgba(195, 155, 125, 0.25);
+            border-radius: 120px 120px 4px 4px; /* Romantic gallery arch shape frame */
+        }
+
+        .video-inner-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4; /* STRIKTLY FORCES THE 3:4 ASPECT RATIO */
+            overflow: hidden;
+            border-radius: 108px 108px 2px 2px;
+            border: 1px solid var(--accent-gold);
+            background-color: #1a1514;
+        }
+
+        .video-inner-frame video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Clips video clean edge-to-edge inside the frame geometry */
+            display: block;
+        }
+
+        /* --- COUNTER SECTION --- */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .count-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .count-num {
+            font-family: var(--font-serif);
+            font-size: clamp(1.4rem, 2.8vw, 2rem);
+            color: var(--text-main);
+        }
+
+        .count-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* --- FOOTER STATEMENT --- */
+        .sentiment-wrap {
+            position: relative;
+            padding-top: 1.5rem;
+        }
+        .sentiment-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            opacity: 0.4;
+        }
+
+        .sentiment {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            color: var(--accent-rose);
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-border"></div>
+
+    <main class="invitation-card">
+        
+        <!-- Interactive Layout Partition 1: The Information -->
+        <section class="text-content-side">
+            <span class="monogram">T &bull; H</span>
+            <p class="welcome-text">The Celebration of a Lifetime</p>
+            <h1 class="names">Manh Ha <span>and</span> Phuong Thao</h1>
+            <p class="details">June 13, 2026 &bull;</p>
+
+      
+
+            <div class="sentiment-wrap">
+                <p class="sentiment">happy forever after...</p>
+            </div>
+        </section>
+
+        <!-- Interactive Layout Partition 2: The Locked Portrait Media Block -->
+        <section class="video-side">
+            <div class="video-container">
+                <div class="video-inner-frame">
+                    <!-- Standard 3:4 vertical presentation asset placeholder -->
+                    <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1511285560929-80b456fea0bc">
+                        <source src="wedding-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const targetDate = new Date("September 12, 2026 16:00:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+            if (difference > 0) {
+                document.getElementById("days").innerText = Math.floor(difference / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }
+        setInterval(updateCountdown, 60000);
+        updateCountdown();
+    </script>
+</body>
+</html>
